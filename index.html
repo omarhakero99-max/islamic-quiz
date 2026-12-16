@@ -40,16 +40,15 @@ header{display:flex;justify-content:space-between;border-bottom:1.5px solid var(
 <div class="box">
   <div class="top">
     <span style="color:var(--a);font-size:1.3rem;font-weight:bold">﷽</span>
-    <button type="button" class="sup-btn" onclick="document.getElementById('sup').style.display='flex'">🤝 الدعم والمساهمة</button>
+    <button type="button" class="sup-btn" id="openSup">🤝 الدعم والمساهمة</button>
   </div>
-
   <div id="s1">
     <h1>مسابقة المعرفة الدينية</h1>
     <p class="sub">اختر المستوى وسجّل دخولك للبدء</p>
     <div class="lvls">
-      <button type="button" class="lvl act" onclick="setLvl('easy',this)">🟢 سهل<span>أساسيات عامة</span></button>
-      <button type="button" class="lvl" onclick="setLvl('med',this)">🟡 متوسط<span>السيرة والصحابة</span></button>
-      <button type="button" class="lvl" onclick="setLvl('hard',this)">🔴 صعب<span>تعمق وفقه</span></button>
+      <button type="button" class="lvl act" data-l="easy">🟢 سهل<span>أساسيات عامة</span></button>
+      <button type="button" class="lvl" data-l="med">🟡 متوسط<span>السيرة والصحابة</span></button>
+      <button type="button" class="lvl" data-l="hard">🔴 صعب<span>تعمق وفقه</span></button>
     </div>
     <div id="savedBox" class="saved">
       <div style="font-size:.85rem;color:var(--m);font-weight:bold">المتسابقون المسجلون:</div>
@@ -57,9 +56,8 @@ header{display:flex;justify-content:space-between;border-bottom:1.5px solid var(
     </div>
     <input type="text" id="pname" placeholder="اكتب اسم متسابق جديد هنا...">
     <p id="err" class="err">⚠️ يرجى كتابة اسمك أولاً!</p>
-    <button type="button" class="btn" onclick="newLogin()">بدء المسابقة 🕌</button>
+    <button type="button" class="btn" id="loginBtn">بدء المسابقة 🕌</button>
   </div>
-
   <div id="s2" style="display:none">
     <header>
       <span class="bdg">👤 <span id="dname"></span></span>
@@ -68,110 +66,24 @@ header{display:flex;justify-content:space-between;border-bottom:1.5px solid var(
     </header>
     <h3 id="qtxt" style="line-height:1.6"></h3>
     <div id="opts" class="opts"></div>
-    <button type="button" id="nxt" class="btn" style="display:none" onclick="nextQ()">السؤال التالي ⬅️</button>
+    <button type="button" id="nxt" class="btn" style="display:none">السؤال التالي ⬅️</button>
   </div>
-
   <div id="s3" style="display:none">
     <h1>أحسنت يا <span id="fname"></span>!</h1>
     <p>أتممت <strong id="flvl"></strong></p>
     <p style="font-size:1.25rem">النتيجة: <strong id="fsc" style="color:var(--a)"></strong></p>
-    <button type="button" class="btn" onclick="start(curP)">إعادة نفس المستوى 🔄</button>
-    <button type="button" class="btn btn2" onclick="home()">تغيير المستوى أو المتسابق 👥</button>
+    <button type="button" class="btn" id="againBtn">إعادة نفس المستوى 🔄</button>
+    <button type="button" class="btn btn2" id="homeBtn">تغيير المستوى أو المتسابق 👥</button>
   </div>
 </div>
-
 <div id="sup" class="modal">
   <div class="mbox">
     <h2 style="color:var(--p);margin-top:0">🤝 دعم وتطوير الموقع</h2>
     <div class="scard"><strong>📢 نشر الموقع:</strong> شارك الرابط مع أصدقائك ليعم الأجر.</div>
     <div class="scard"><strong>💳 الدعم المادي:</strong> فودافون كاش / إنستا باي<br><strong style="color:var(--p)">01000000000</strong></div>
-    <button type="button" class="btn" onclick="document.getElementById('sup').style.display='none'">إغلاق</button>
+    <button type="button" class="btn" id="closeSup">إغلاق</button>
   </div>
 </div>
-
-<script>
-const DB={
-easy:[
-{q:"ما هي أطول سورة في القرآن الكريم؟",o:["آل عمران","البقرة","النساء","الأعراف"],a:1},
-{q:"كم عدد أركان الإسلام؟",o:["أربعة","خمسة","ستة","سبعة"],a:1},
-{q:"في أي شهر هجري فُرض الصيام؟",o:["شعبان","رجب","رمضان","محرم"],a:2},
-{q:"ما اسم الغار الذي تعبد فيه النبي ﷺ قبل البعثة؟",o:["غار ثور","غار حراء","غار الجبل","غار النور"],a:1},
-{q:"كم عدد سور القرآن الكريم؟",o:["110","112","114","116"],a:2},
-{q:"ما السورة التي تعدل ثلث القرآن؟",o:["الفاتحة","الإخلاص","الكوثر","الناس"],a:1}
-],
-med:[
-{q:"من هو الصحابي الملقب بـ (سيف الله المسلول)؟",o:["عمر بن الخطاب","علي بن أبي طالب","خالد بن الوليد","أبو عبيدة"],a:2},
-{q:"من الصحابي الوحيد الذي ذُكر اسمه في القرآن؟",o:["أبو بكر","زيد بن حارثة","بلال بن رباح","سلمان الفارسي"],a:1},
-{q:"في أي سنة هجرية وقعت غزوة بدر؟",o:["الأولى","الثانية","الثالثة","الخامسة"],a:1},
-{q:"ما السورة التي تسمى (عروس القرآن)؟",o:["يس","الرحمن","الملك","الواقعة"],a:1},
-{q:"من هي أول شهيدة في الإسلام؟",o:["خديجة","سمية بنت خياط","أسماء","فاطمة"],a:1},
-{q:"كم سنة استمرت الدعوة في مكة المكرمة؟",o:["10 سنوات","13 سنة","15 سنة","23 سنة"],a:1}
-],
-hard:[
-{q:"ما السورة التي بدأت وانتهت بالتسبيح؟",o:["الحشر","الصف","الجمعة","التغابن"],a:0},
-{q:"من الصحابي الذي اهتز لموته عرش الرحمن؟",o:["حمزة","سعد بن معاذ","مصعب بن عمير","جعفر الطيار"],a:1},
-{q:"كم عدد السجدات في القرآن الكريم؟",o:["12","14","15","16"],a:2},
-{q:"ما السورة التي تخلو تماماً من حرف الميم؟",o:["الكوثر","العصر","الفلق","المسد"],a:0},
-{q:"من هو حبر الأمة وترجمان القرآن؟",o:["ابن مسعود","ابن عباس","أبي بن كعب","زيد بن ثابت"],a:1},
-{q:"ما السورة التي ذُكرت فيها البسملة مرتين؟",o:["التوبة","النمل","هود","الكهف"],a:1}
-]
-};
-const LNAMES={easy:"المستوى السهل",med:"المستوى المتوسط",hard:"المستوى الصعب"};
-let lvl="easy",list=[],idx=0,sc=0,curP="";
-
-function setLvl(l,el){
-lvl=l;
-document.querySelectorAll(".lvl").forEach(b=>b.classList.remove("act"));
-el.classList.add("act");
-}
-function getP(){try{return JSON.parse(localStorage.getItem("iq_users"))||{}}catch(e){return{}}}
-function saveP(n,s){let p=getP();if(!p[n]||s>p[n])p[n]=s;try{localStorage.setItem("iq_users",JSON.stringify(p))}catch(e){}}
-function drawP(){
-let p=getP(),k=Object.keys(p),box=document.getElementById("savedBox"),pl=document.getElementById("plist");
-if(!k.length){box.style.display="none";return}
-box.style.display="block";pl.innerHTML="";
-k.forEach(n=>{
-let d=document.createElement("div");d.className="chip";
-d.innerHTML=`<span>${n}</span><span class="sc">${p[n]}</span><span style="color:#c0392b" onclick="delP(event,'${n}')">×</span>`;
-d.onclick=()=>start(n);pl.appendChild(d);
-});
-}
-function delP(e,n){e.stopPropagation();let p=getP();delete p[n];localStorage.setItem("iq_users",JSON.stringify(p));drawP()}
-function newLogin(){
-let v=document.getElementById("pname").value.trim();
-if(!v){document.getElementById("err").style.display="block";return}
-document.getElementById("err").style.display="none";saveP(v,0);start(v);
-}
-function start(n){
-curP=n;list=DB[lvl];idx=0;sc=0;
-document.getElementById("sc").innerText=0;
-document.getElementById("dname").innerText=n;
-document.getElementById("dlvl").innerText=LNAMES[lvl];
-document.getElementById("s1").style.display="none";
-document.getElementById("s3").style.display="none";
-document.getElementById("s2").style.display="block";
-load();
-}
-function load(){
-document.getElementById("nxt").style.display="none";
-let c=document.getElementById("opts");c.innerHTML="";
-let q=list[idx];document.getElementById("qtxt").innerText=(idx+1)+". "+q.q;
-q.o.forEach((t,i)=>{
-let b=document.createElement("button");b.type="button";b.className="opt";b.innerText=t;
-b.onclick=()=>{
-c.querySelectorAll("button").forEach(x=>x.disabled=true);
-if(i===q.a){b.classList.add("ok");sc++;document.getElementById("sc").innerText=sc}
-else{b.classList.add("no");c.querySelectorAll("button")[q.a].classList.add("ok")}
-document.getElementById("nxt").style.display="block";
-};c.appendChild(b);
-});
-}
-function nextQ(){
-idx++;
-if(idx<list.length)load();
-else{
-saveP(curP,sc);
-document.getElementById("s2").style.display="none";
-document.getElementById("s3").style.display="block";
-document.getElementById("fname").innerText=curP;
-document.getElementById("flvl").innerText=LNAMES[lvl];
+<script src="app.js"></script>
+</body>
+</html>
