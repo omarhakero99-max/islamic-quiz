@@ -1,108 +1,132 @@
-* {
-    box-sizing: border-box;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+const questions = [
+    {
+        question: "ما هي أطول سورة في القرآن الكريم؟",
+        options: ["سورة آل عمران", "سورة البقرة", "سورة النساء", "سورة الأعراف"],
+        answer: 1
+    },
+    {
+        question: "من هو الصحابي الذي لُقّب بـ (سيف الله المسلول)؟",
+        options: ["عمر بن الخطاب", "علي بن أبي طالب", "خالد بن الوليد", "أبو عبيدة بن الجراح"],
+        answer: 2
+    },
+    {
+        question: "كم عدد أركان الإسلام؟",
+        options: ["أربعة أركان", "خمسة أركان", "ستة أركان", "سبعة أركان"],
+        answer: 1
+    },
+    {
+        question: "في أي شهر هجري فُرض الصيام؟",
+        options: ["شعبان", "رجب", "رمضان", "محرم"],
+        answer: 2
+    },
+    {
+        question: "ما اسم الغار الذي كان يتعبد فيه النبي ﷺ قبل البعثة؟",
+        options: ["غار ثور", "غار حراء", "غار الجبل", "غار النور"],
+        answer: 1
+    }
+];
+
+let currentQuestion = 0;
+let score = 0;
+let playerName = "";
+
+// عناصر واجهة الدخول
+const startScreen = document.getElementById("start-screen");
+const playerNameInput = document.getElementById("player-name");
+const nameError = document.getElementById("name-error");
+const startBtn = document.getElementById("start-btn");
+
+// عناصر واجهة الأسئلة والنتيجة
+const quizScreen = document.getElementById("quiz-screen");
+const displayName = document.getElementById("display-name");
+const questionText = document.getElementById("question-text");
+const optionsContainer = document.getElementById("options-container");
+const nextBtn = document.getElementById("next-btn");
+const scoreDisplay = document.getElementById("score");
+const resultBox = document.getElementById("result-box");
+const finalName = document.getElementById("final-name");
+const finalScore = document.getElementById("final-score");
+const restartBtn = document.getElementById("restart-btn");
+
+// زر بدء المسابقة من واجهة الدخول
+startBtn.onclick = () => {
+    const enteredName = playerNameInput.value.trim();
+    if (enteredName === "") {
+        nameError.classList.remove("hidden");
+        return;
+    }
+    
+    nameError.classList.add("hidden");
+    playerName = enteredName;
+    displayName.textContent = playerName;
+    
+    startScreen.classList.add("hidden");
+    quizScreen.classList.remove("hidden");
+    loadQuestion();
+};
+
+// السماح بالبدء عند الضغط على زر Enter في لوحة المفاتيح
+playerNameInput.addEventListener("keypress", (e) => {
+    if (e.key === "Enter") {
+        startBtn.click();
+    }
+});
+
+function loadQuestion() {
+    nextBtn.classList.add("hidden");
+    optionsContainer.innerHTML = "";
+    
+    const q = questions[currentQuestion];
+    questionText.textContent = `${currentQuestion + 1}. ${q.question}`;
+
+    q.options.forEach((option, index) => {
+        const button = document.createElement("button");
+        button.textContent = option;
+        button.classList.add("option-btn");
+        button.onclick = () => checkAnswer(index, button);
+        optionsContainer.appendChild(button);
+    });
 }
 
-body {
-    background-color: #f0f4f3;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    min-height: 100vh;
-    margin: 0;
-    padding: 15px;
+function checkAnswer(selectedIndex, selectedBtn) {
+    const correctIndex = questions[currentQuestion].answer;
+    const allButtons = optionsContainer.querySelectorAll(".option-btn");
+
+    allButtons.forEach(btn => btn.disabled = true);
+
+    if (selectedIndex === correctIndex) {
+        selectedBtn.classList.add("correct");
+        score++;
+        scoreDisplay.textContent = score;
+    } else {
+        selectedBtn.classList.add("wrong");
+        allButtons[correctIndex].classList.add("correct");
+    }
+
+    nextBtn.classList.remove("hidden");
 }
 
-.quiz-container {
-    background-color: #ffffff;
-    width: 100%;
-    max-width: 500px;
-    border-radius: 15px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    padding: 25px;
-    text-align: center;
-    border-top: 6px solid #1b6b50;
+nextBtn.onclick = () => {
+    currentQuestion++;
+    if (currentQuestion < questions.length) {
+        loadQuestion();
+    } else {
+        showResults();
+    }
+};
+
+function showResults() {
+    quizScreen.classList.add("hidden");
+    resultBox.classList.remove("hidden");
+    finalName.textContent = playerName;
+    finalScore.textContent = `${score} من ${questions.length}`;
 }
 
-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 2px solid #eee;
-    padding-bottom: 15px;
-    margin-bottom: 20px;
-}
-
-header h1 {
-    font-size: 1.2rem;
-    color: #1b6b50;
-    margin: 0;
-}
-
-.score-board {
-    background-color: #e8f5e9;
-    color: #1b6b50;
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-weight: bold;
-}
-
-#question-text {
-    font-size: 1.3rem;
-    color: #333;
-    margin-bottom: 20px;
-}
-
-.options {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.option-btn {
-    background-color: #f8f9fa;
-    border: 2px solid #ddd;
-    border-radius: 10px;
-    padding: 12px;
-    font-size: 1.1rem;
-    cursor: pointer;
-    transition: all 0.2s;
-}
-
-.option-btn:hover:not(:disabled) {
-    background-color: #e8f5e9;
-    border-color: #1b6b50;
-}
-
-.option-btn.correct {
-    background-color: #d4edda;
-    border-color: #28a745;
-    color: #155724;
-    font-weight: bold;
-}
-
-.option-btn.wrong {
-    background-color: #f8d7da;
-    border-color: #dc3545;
-    color: #721c24;
-}
-
-.btn {
-    background-color: #1b6b50;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    font-size: 1.1rem;
-    border-radius: 10px;
-    cursor: pointer;
-    margin-top: 20px;
-    width: 100%;
-}
-
-.btn:hover {
-    background-color: #14523d;
-}
-
-.hidden {
-    display: none;
-}
+restartBtn.onclick = () => {
+    currentQuestion = 0;
+    score = 0;
+    scoreDisplay.textContent = score;
+    resultBox.classList.add("hidden");
+    startScreen.classList.remove("hidden");
+    playerNameInput.value = "";
+};
