@@ -1,101 +1,51 @@
-const questions = [
-    {
-        question: "ما هي أطول سورة في القرآن الكريم؟",
-        options: ["سورة آل عمران", "سورة البقرة", "سورة النساء", "سورة الأعراف"],
-        answer: 1 // رقم الخيار الصحيح (يبدأ العد من 0)
-    },
-    {
-        question: "من هو الصحابي الذي لُقّب بـ (سيف الله المسلول)؟",
-        options: ["عمر بن الخطاب", "علي بن أبي طالب", "خالد بن الوليد", "أبو عبيدة بن الجراح"],
-        answer: 2
-    },
-    {
-        question: "كم عدد أركان الإسلام؟",
-        options: ["أربعة أركان", "خمسة أركان", "ستة أركان", "سبعة أركان"],
-        answer: 1
-    },
-    {
-        question: "في أي شهر هجري فُرض الصيام؟",
-        options: ["شعبان", "رجب", "رمضان", "محرم"],
-        answer: 2
-    },
-    {
-        question: "ما اسم الغار الذي كان يتعبد فيه النبي ﷺ قبل البعثة؟",
-        options: ["غار ثور", "غار حراء", "غار الجبل", "غار النور"],
-        answer: 1
-    }
-];
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مسابقة الأسئلة الدينية</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-let currentQuestion = 0;
-let score = 0;
+    <div class="quiz-container">
+        <!-- واجهة الدخول -->
+        <div id="start-screen">
+            <div class="logo-icon">🕌</div>
+            <h1>أهلاً بك في مسابقة المعلومات الدينية</h1>
+            <p class="subtitle">اختبر معلوماتك في القرآن الكريم والسيرة النبوية والفقه</p>
+            
+            <div class="input-group">
+                <input type="text" id="player-name" placeholder="أدخل اسمك هنا للبدء..." autocomplete="off">
+                <p id="name-error" class="error-msg hidden">⚠️ يرجى كتابة اسمك أولاً!</p>
+            </div>
+            
+            <button id="start-btn" class="btn">ابدأ المسابقة 🚀</button>
+        </div>
 
-const questionText = document.getElementById("question-text");
-const optionsContainer = document.getElementById("options-container");
-const nextBtn = document.getElementById("next-btn");
-const scoreDisplay = document.getElementById("score");
-const quizBox = document.getElementById("quiz-box");
-const resultBox = document.getElementById("result-box");
-const finalScore = document.getElementById("final-score");
-const restartBtn = document.getElementById("restart-btn");
+        <!-- واجهة الأسئلة (مخفية في البداية) -->
+        <div id="quiz-screen" class="hidden">
+            <header>
+                <div class="player-info">المتسابق: <span id="display-name"></span></div>
+                <div class="score-board">النقاط: <span id="score">0</span></div>
+            </header>
 
-function loadQuestion() {
-    nextBtn.classList.add("hidden");
-    optionsContainer.innerHTML = "";
-    
-    const q = questions[currentQuestion];
-    questionText.textContent = `${currentQuestion + 1}. ${q.question}`;
+            <div id="quiz-box">
+                <h2 id="question-text">يتم تحميل السؤال...</h2>
+                <div id="options-container" class="options"></div>
+                <button id="next-btn" class="btn hidden">السؤال التالي ⬅️</button>
+            </div>
+        </div>
 
-    q.options.forEach((option, index) => {
-        const button = document.createElement("button");
-        button.textContent = option;
-        button.classList.add("option-btn");
-        button.onclick = () => checkAnswer(index, button);
-        optionsContainer.appendChild(button);
-    });
-}
+        <!-- واجهة النتيجة النهائية (مخفية في البداية) -->
+        <div id="result-box" class="hidden">
+            <div class="logo-icon">🎉</div>
+            <h2>أحسنت يا <span id="final-name"></span>!</h2>
+            <p class="final-text">نتيجتك النهائية هي: <span id="final-score"></span></p>
+            <button id="restart-btn" class="btn">إعادة المحاولة 🔄</button>
+        </div>
+    </div>
 
-function checkAnswer(selectedIndex, selectedBtn) {
-    const correctIndex = questions[currentQuestion].answer;
-    const allButtons = optionsContainer.querySelectorAll(".option-btn");
-
-    // تعطيل جميع الأزرار بعد الاختيار
-    allButtons.forEach(btn => btn.disabled = true);
-
-    if (selectedIndex === correctIndex) {
-        selectedBtn.classList.add("correct");
-        score++;
-        scoreDisplay.textContent = score;
-    } else {
-        selectedBtn.classList.add("wrong");
-        allButtons[correctIndex].classList.add("correct");
-    }
-
-    nextBtn.classList.remove("hidden");
-}
-
-nextBtn.onclick = () => {
-    currentQuestion++;
-    if (currentQuestion < questions.length) {
-        loadQuestion();
-    } else {
-        showResults();
-    }
-};
-
-function showResults() {
-    quizBox.classList.add("hidden");
-    resultBox.classList.remove("hidden");
-    finalScore.textContent = `${score} من ${questions.length}`;
-}
-
-restartBtn.onclick = () => {
-    currentQuestion = 0;
-    score = 0;
-    scoreDisplay.textContent = score;
-    resultBox.classList.add("hidden");
-    quizBox.classList.remove("hidden");
-    loadQuestion();
-};
-
-// بدء المسابقة
-loadQuestion();
+    <script src="script.js"></script>
+</body>
+</html>
