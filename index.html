@@ -3,48 +3,237 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسابقة الأسئلة الدينية</title>
+    <title>مسابقة المعلومات الدينية</title>
+    <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
-        body { background-color: #f0f4f3; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
-        .quiz-container { background-color: #fff; width: 100%; max-width: 500px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); padding: 30px 25px; text-align: center; border-top: 6px solid #1b6b50; }
-        .logo-icon { font-size: 3.5rem; margin-bottom: 10px; }
-        h1 { color: #1b6b50; font-size: 1.5rem; margin-bottom: 10px; }
-        .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 25px; }
-        input { width: 100%; padding: 14px; font-size: 1.1rem; border: 2px solid #ddd; border-radius: 10px; text-align: center; outline: none; margin-bottom: 10px; }
-        input:focus { border-color: #1b6b50; }
-        .error-msg { color: #dc3545; font-size: 0.9rem; margin: 5px 0; display: none; }
-        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
-        .player-info { font-weight: bold; color: #333; }
-        .player-info span { color: #1b6b50; }
-        .score-board { background-color: #e8f5e9; color: #1b6b50; padding: 5px 12px; border-radius: 20px; font-weight: bold; }
-        #question-text { font-size: 1.3rem; color: #333; margin-bottom: 20px; }
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
+        
+        body {
+            background-color: #0d3b2e;
+            background-image: radial-gradient(#1a5c48 1.5px, transparent 1.5px), radial-gradient(#1a5c48 1.5px, #0d3b2e 1.5px);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 15px;
+        }
+
+        /* الإطار المزخرف */
+        .quiz-container {
+            background: linear-gradient(145deg, #ffffff, #f8f5ee);
+            width: 100%;
+            max-width: 520px;
+            border-radius: 20px;
+            border: 3px solid #d4af37;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 0 6px #fff, inset 0 0 0 8px #1b6b50;
+            padding: 35px 25px;
+            text-align: center;
+            position: relative;
+        }
+
+        /* الزخرفة العلوية */
+        .bismillah {
+            font-family: 'Amiri', serif;
+            font-size: 1.5rem;
+            color: #b8860b;
+            margin-bottom: 5px;
+        }
+
+        .ornament-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0 15px;
+            color: #d4af37;
+            font-size: 1.2rem;
+        }
+        .ornament-divider::before, .ornament-divider::after {
+            content: "";
+            height: 2px;
+            width: 60px;
+            background: linear-gradient(to right, transparent, #d4af37, transparent);
+        }
+
+        h1 {
+            font-family: 'Amiri', serif;
+            color: #14523d;
+            font-size: 1.9rem;
+            margin: 0 0 5px;
+        }
+
+        .subtitle {
+            color: #555;
+            font-size: 0.95rem;
+            margin-bottom: 20px;
+        }
+
+        /* قائمة المتسابقين المسجلين (تعدد الدخول) */
+        .saved-players-box {
+            background-color: #f3efe4;
+            border: 1px dashed #d4af37;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 18px;
+        }
+        .saved-title {
+            font-size: 0.9rem;
+            color: #14523d;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        .players-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+        }
+        .player-chip {
+            background: #fff;
+            border: 1.5px solid #1b6b50;
+            color: #1b6b50;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: 0.2s;
+        }
+        .player-chip:hover {
+            background: #1b6b50;
+            color: #fff;
+        }
+        .player-chip .best-score {
+            background: #d4af37;
+            color: #fff;
+            font-size: 0.75rem;
+            padding: 1px 6px;
+            border-radius: 10px;
+        }
+        .delete-user {
+            color: #dc3545;
+            font-weight: bold;
+            margin-right: 4px;
+            padding: 0 4px;
+        }
+        .player-chip:hover .delete-user { color: #ffccd2; }
+
+        /* حقل إدخال اسم جديد */
+        input {
+            width: 100%;
+            padding: 14px;
+            font-size: 1.05rem;
+            border: 2px solid #d4af37;
+            border-radius: 12px;
+            text-align: center;
+            outline: none;
+            background-color: #fff;
+            transition: 0.3s;
+        }
+        input:focus {
+            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
+            border-color: #1b6b50;
+        }
+
+        .error-msg { color: #dc3545; font-size: 0.9rem; margin: 8px 0 0; display: none; }
+
+        /* الأزرار الذهبية والخضراء */
+        .btn {
+            background: linear-gradient(135deg, #1b6b50, #0f4231);
+            color: #fff;
+            border: 2px solid #d4af37;
+            padding: 13px 25px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+            width: 100%;
+            box-shadow: 0 4px 12px rgba(27, 107, 80, 0.3);
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: linear-gradient(135deg, #14523d, #0a2e22);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #1b6b50;
+            border: 2px solid #1b6b50;
+            box-shadow: none;
+            margin-top: 10px;
+        }
+        .btn-outline:hover { background: #e8f5e9; color: #14523d; }
+
+        /* شاشة الأسئلة */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #e6dec8;
+            padding-bottom: 12px;
+            margin-bottom: 20px;
+        }
+        .player-info { font-weight: 700; color: #14523d; }
+        .score-board {
+            background: #fdf8e8;
+            border: 1px solid #d4af37;
+            color: #b8860b;
+            padding: 4px 14px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+        #question-text { font-size: 1.25rem; color: #222; margin-bottom: 20px; line-height: 1.6; }
         .options { display: flex; flex-direction: column; gap: 10px; }
-        .option-btn { background-color: #f8f9fa; border: 2px solid #ddd; border-radius: 10px; padding: 12px; font-size: 1.1rem; cursor: pointer; }
-        .option-btn:hover:not(:disabled) { background-color: #e8f5e9; border-color: #1b6b50; }
-        .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
+        .option-btn {
+            background-color: #fff;
+            border: 2px solid #e0d8c3;
+            border-radius: 12px;
+            padding: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .option-btn:hover:not(:disabled) { background-color: #f4fbf8; border-color: #1b6b50; }
+        .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; }
         .option-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
-        .btn { background-color: #1b6b50; color: white; border: none; padding: 14px 25px; font-size: 1.1rem; font-weight: bold; border-radius: 10px; cursor: pointer; margin-top: 15px; width: 100%; }
-        .btn:hover { background-color: #14523d; }
     </style>
 </head>
 <body>
+
     <div class="quiz-container">
-        <!-- واجهة الدخول -->
+        <!-- واجهة الدخول المزخرفة -->
         <div id="start-screen">
-            <div class="logo-icon">🕌</div>
-            <h1>أهلاً بك في مسابقة المعلومات الدينية</h1>
-            <p class="subtitle">اختبر معلوماتك في القرآن الكريم والسيرة النبوية والفقه</p>
-            <input type="text" id="player-name" placeholder="أدخل اسمك هنا للبدء...">
-            <p id="name-error" class="error-msg">⚠️ يرجى كتابة اسمك أولاً!</p>
-            <button type="button" class="btn" onclick="startQuiz()">ابدأ المسابقة 🚀</button>
+            <div class="bismillah">﷽</div>
+            <div class="ornament-divider">❖</div>
+            <h1>مسابقة المعلومات الدينية</h1>
+            <p class="subtitle">اختر حسابك المسجل أو أضف متسابقاً جديداً</p>
+
+            <!-- قائمة الحسابات المحفوظة (تعدد الدخول) -->
+            <div id="saved-players-section" class="saved-players-box" style="display: none;">
+                <div class="saved-title">👤 المتسابقون المسجلون (اضغط للدخول السريع):</div>
+                <div id="players-list" class="players-list"></div>
+            </div>
+
+            <!-- إضافة متسابق جديد -->
+            <input type="text" id="player-name" placeholder="✍️ اكتب اسم متسابق جديد هنا...">
+            <p id="name-error" class="error-msg">⚠️ يرجى كتابة اسم المتسابق أولاً!</p>
+            <button type="button" class="btn" onclick="loginNewPlayer()">دخول وبدء المسابقة 🕌</button>
         </div>
 
         <!-- واجهة الأسئلة -->
         <div id="quiz-screen" style="display: none;">
             <header>
-                <div class="player-info">المتسابق: <span id="display-name"></span></div>
-                <div class="score-board">النقاط: <span id="score">0</span></div>
+                <div class="player-info">👤 <span id="display-name"></span></div>
+                <div class="score-board">⭐ النقاط: <span id="score">0</span></div>
             </header>
             <h2 id="question-text"></h2>
             <div id="options-container" class="options"></div>
@@ -53,10 +242,11 @@
 
         <!-- واجهة النتيجة -->
         <div id="result-box" style="display: none;">
-            <div class="logo-icon">🎉</div>
-            <h2>أحسنت يا <span id="final-name"></span>!</h2>
-            <p style="font-size: 1.2rem;">نتيجتك النهائية هي: <strong id="final-score" style="color:#1b6b50;"></strong></p>
-            <button type="button" class="btn" onclick="restartQuiz()">إعادة المحاولة 🔄</button>
+            <div class="ornament-divider">❖</div>
+            <h1>بارك الله فيك يا <span id="final-name"></span>!</h1>
+            <p style="font-size: 1.2rem; color: #333;">نتيجتك في هذه الجولة: <strong id="final-score" style="color:#b8860b; font-size: 1.4rem;"></strong></p>
+            <button type="button" class="btn" onclick="playAgainSameUser()">العب مرة أخرى بنفس الاسم 🔄</button>
+            <button type="button" class="btn btn-outline" onclick="switchAccount()">تبديل المتسابق / القائمة الرئيسية 👥</button>
         </div>
     </div>
 
@@ -71,76 +261,13 @@
 
         var currentQuestion = 0;
         var score = 0;
-        var playerName = "";
+        var currentPlayer = "";
 
-        function startQuiz() {
-            var input = document.getElementById("player-name").value.trim();
-            if (input === "") {
-                document.getElementById("name-error").style.display = "block";
-                return;
-            }
-            document.getElementById("name-error").style.display = "none";
-            playerName = input;
-            document.getElementById("display-name").innerText = playerName;
-            document.getElementById("start-screen").style.display = "none";
-            document.getElementById("quiz-screen").style.display = "block";
-            loadQuestion();
+        // جلب المتسابقين المحفوظين من ذاكرة المتصفح
+        function getSavedPlayers() {
+            var data = localStorage.getItem("islamic_quiz_players");
+            return data ? JSON.parse(data) : {};
         }
 
-        function loadQuestion() {
-            document.getElementById("next-btn").style.display = "none";
-            var container = document.getElementById("options-container");
-            container.innerHTML = "";
-            var q = questions[currentQuestion];
-            document.getElementById("question-text").innerText = (currentQuestion + 1) + ". " + q.question;
-            
-            for (var i = 0; i < q.options.length; i++) {
-                var btn = document.createElement("button");
-                btn.type = "button";
-                btn.innerText = q.options[i];
-                btn.className = "option-btn";
-                btn.setAttribute("onclick", "checkAnswer(" + i + ", this)");
-                container.appendChild(btn);
-            }
-        }
-
-        function checkAnswer(selected, btn) {
-            var correct = questions[currentQuestion].answer;
-            var all = document.getElementById("options-container").getElementsByTagName("button");
-            for (var i = 0; i < all.length; i++) {
-                all[i].disabled = true;
-            }
-            if (selected === correct) {
-                btn.classList.add("correct");
-                score++;
-                document.getElementById("score").innerText = score;
-            } else {
-                btn.classList.add("wrong");
-                all[correct].classList.add("correct");
-            }
-            document.getElementById("next-btn").style.display = "block";
-        }
-
-        function nextQuestion() {
-            currentQuestion++;
-            if (currentQuestion < questions.length) {
-                loadQuestion();
-            } else {
-                document.getElementById("quiz-screen").style.display = "none";
-                document.getElementById("result-box").style.display = "block";
-                document.getElementById("final-name").innerText = playerName;
-                document.getElementById("final-score").innerText = score + " من " + questions.length;
-            }
-        }
-
-        function restartQuiz() {
-            currentQuestion = 0;
-            score = 0;
-            document.getElementById("score").innerText = 0;
-            document.getElementById("result-box").style.display = "none";
-            document.getElementById("start-screen").style.display = "block";
-            document.getElementById("player-name").value = "";
-        }
-    </script>
-</body>
-</html>
+        function savePlayerScore(name, newScore) {
+            var players = getSavedPlayers();
