@@ -3,16 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>مسابقة المعلومات الدينية</title>
+    <title>مسابقة المعرفة الدينية</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
-        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; }
-        
+        :root {
+            --bg-color: #f4f1ea;
+            --card-bg: #fcfbf7;
+            --primary: #2d5a4c;
+            --primary-hover: #214439;
+            --accent: #b89246;
+            --text-main: #2c3531;
+            --text-muted: #68736e;
+            --border-soft: #e2dcd0;
+        }
+
+        * { box-sizing: border-box; font-family: 'Tajawal', sans-serif; }
+
         body {
-            background-color: #0d3b2e;
-            background-image: radial-gradient(#1a5c48 1.5px, transparent 1.5px), radial-gradient(#1a5c48 1.5px, #0d3b2e 1.5px);
-            background-size: 40px 40px;
-            background-position: 0 0, 20px 20px;
+            background-color: var(--bg-color);
+            color: var(--text-main);
             display: flex;
             justify-content: center;
             align-items: center;
@@ -21,253 +30,260 @@
             padding: 15px;
         }
 
-        /* الإطار المزخرف */
         .quiz-container {
-            background: linear-gradient(145deg, #ffffff, #f8f5ee);
+            background-color: var(--card-bg);
             width: 100%;
-            max-width: 520px;
-            border-radius: 20px;
-            border: 3px solid #d4af37;
-            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4), inset 0 0 0 6px #fff, inset 0 0 0 8px #1b6b50;
-            padding: 35px 25px;
+            max-width: 540px;
+            border-radius: 22px;
+            border: 1.5px solid var(--border-soft);
+            box-shadow: 0 12px 30px rgba(45, 90, 76, 0.08);
+            padding: 30px 25px;
             text-align: center;
             position: relative;
         }
 
-        /* الزخرفة العلوية */
+        /* زر الدعم العلوي */
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
         .bismillah {
             font-family: 'Amiri', serif;
-            font-size: 1.5rem;
-            color: #b8860b;
-            margin-bottom: 5px;
+            font-size: 1.35rem;
+            color: var(--accent);
         }
-
-        .ornament-divider {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 10px;
-            margin: 10px 0 15px;
-            color: #d4af37;
-            font-size: 1.2rem;
+        .support-trigger {
+            background: #f0ebe1;
+            border: 1px solid #dfd7c5;
+            color: var(--primary);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
         }
-        .ornament-divider::before, .ornament-divider::after {
-            content: "";
-            height: 2px;
-            width: 60px;
-            background: linear-gradient(to right, transparent, #d4af37, transparent);
-        }
+        .support-trigger:hover { background: #e5dec9; }
 
         h1 {
             font-family: 'Amiri', serif;
-            color: #14523d;
+            color: var(--primary);
             font-size: 1.9rem;
-            margin: 0 0 5px;
+            margin: 5px 0;
         }
-
         .subtitle {
-            color: #555;
+            color: var(--text-muted);
             font-size: 0.95rem;
             margin-bottom: 20px;
         }
 
-        /* قائمة المتسابقين المسجلين (تعدد الدخول) */
-        .saved-players-box {
-            background-color: #f3efe4;
-            border: 1px dashed #d4af37;
+        /* اختيار المستوى */
+        .level-selector {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        .level-btn {
+            background: #fff;
+            border: 2px solid var(--border-soft);
             border-radius: 12px;
-            padding: 12px;
-            margin-bottom: 18px;
-        }
-        .saved-title {
-            font-size: 0.9rem;
-            color: #14523d;
+            padding: 10px 5px;
+            cursor: pointer;
             font-weight: 700;
-            margin-bottom: 10px;
+            color: var(--text-muted);
+            transition: 0.2s;
         }
-        .players-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            justify-content: center;
+        .level-btn.active {
+            border-color: var(--primary);
+            background-color: #eef5f2;
+            color: var(--primary);
         }
+        .level-btn span { display: block; font-size: 0.75rem; font-weight: 400; margin-top: 2px; }
+
+        /* تعدد الدخول */
+        .saved-players-box {
+            background-color: #f6f3ec;
+            border: 1px dashed #cbbba0;
+            border-radius: 14px;
+            padding: 12px;
+            margin-bottom: 16px;
+        }
+        .saved-title { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 8px; font-weight: 700; }
+        .players-list { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
         .player-chip {
             background: #fff;
-            border: 1.5px solid #1b6b50;
-            color: #1b6b50;
-            padding: 6px 12px;
+            border: 1px solid #c9d6d1;
+            color: var(--primary);
+            padding: 5px 12px;
             border-radius: 20px;
-            font-size: 0.9rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 6px;
-            transition: 0.2s;
         }
-        .player-chip:hover {
-            background: #1b6b50;
-            color: #fff;
-        }
-        .player-chip .best-score {
-            background: #d4af37;
-            color: #fff;
-            font-size: 0.75rem;
-            padding: 1px 6px;
-            border-radius: 10px;
-        }
-        .delete-user {
-            color: #dc3545;
-            font-weight: bold;
-            margin-right: 4px;
-            padding: 0 4px;
-        }
-        .player-chip:hover .delete-user { color: #ffccd2; }
+        .player-chip:hover { background: var(--primary); color: #fff; }
+        .best-score { background: var(--accent); color: #fff; font-size: 0.75rem; padding: 1px 6px; border-radius: 10px; }
+        .delete-user { color: #c0392b; margin-right: 3px; font-weight: bold; }
 
-        /* حقل إدخال اسم جديد */
+        /* حقل الاسم */
         input {
             width: 100%;
             padding: 14px;
-            font-size: 1.05rem;
-            border: 2px solid #d4af37;
+            font-size: 1rem;
+            border: 1.5px solid #d5cebe;
             border-radius: 12px;
             text-align: center;
             outline: none;
-            background-color: #fff;
-            transition: 0.3s;
+            background: #fff;
+            color: var(--text-main);
         }
-        input:focus {
-            box-shadow: 0 0 10px rgba(212, 175, 55, 0.4);
-            border-color: #1b6b50;
-        }
+        input:focus { border-color: var(--primary); }
+        .error-msg { color: #c0392b; font-size: 0.85rem; margin: 6px 0 0; display: none; }
 
-        .error-msg { color: #dc3545; font-size: 0.9rem; margin: 8px 0 0; display: none; }
-
-        /* الأزرار الذهبية والخضراء */
+        /* الأزرار */
         .btn {
-            background: linear-gradient(135deg, #1b6b50, #0f4231);
+            background-color: var(--primary);
             color: #fff;
-            border: 2px solid #d4af37;
-            padding: 13px 25px;
-            font-size: 1.1rem;
+            border: none;
+            padding: 14px 20px;
+            font-size: 1.05rem;
             font-weight: 700;
             border-radius: 12px;
             cursor: pointer;
             margin-top: 15px;
             width: 100%;
-            box-shadow: 0 4px 12px rgba(27, 107, 80, 0.3);
             transition: 0.2s;
         }
-        .btn:hover {
-            background: linear-gradient(135deg, #14523d, #0a2e22);
-            transform: translateY(-2px);
-        }
-
-        .btn-outline {
+        .btn:hover { background-color: var(--primary-hover); }
+        .btn-secondary {
             background: transparent;
-            color: #1b6b50;
-            border: 2px solid #1b6b50;
-            box-shadow: none;
+            color: var(--primary);
+            border: 1.5px solid var(--primary);
             margin-top: 10px;
         }
-        .btn-outline:hover { background: #e8f5e9; color: #14523d; }
+        .btn-secondary:hover { background: #eef5f2; }
 
         /* شاشة الأسئلة */
         header {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            border-bottom: 2px solid #e6dec8;
+            border-bottom: 1.5px solid var(--border-soft);
             padding-bottom: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 18px;
+            font-size: 0.9rem;
         }
-        .player-info { font-weight: 700; color: #14523d; }
-        .score-board {
-            background: #fdf8e8;
-            border: 1px solid #d4af37;
-            color: #b8860b;
-            padding: 4px 14px;
+        .badge {
+            background: #eef5f2;
+            color: var(--primary);
+            padding: 4px 12px;
             border-radius: 20px;
             font-weight: 700;
         }
-        #question-text { font-size: 1.25rem; color: #222; margin-bottom: 20px; line-height: 1.6; }
+        #question-text {
+            font-size: 1.25rem;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
         .options { display: flex; flex-direction: column; gap: 10px; }
         .option-btn {
             background-color: #fff;
-            border: 2px solid #e0d8c3;
+            border: 1.5px solid var(--border-soft);
             border-radius: 12px;
-            padding: 12px;
+            padding: 13px;
             font-size: 1.05rem;
-            font-weight: 600;
+            font-weight: 500;
+            color: var(--text-main);
             cursor: pointer;
             transition: 0.2s;
         }
-        .option-btn:hover:not(:disabled) { background-color: #f4fbf8; border-color: #1b6b50; }
-        .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; }
-        .option-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .option-btn:hover:not(:disabled) { background-color: #f3f7f5; border-color: var(--primary); }
+        .option-btn.correct { background-color: #dff0e8; border-color: #2e7d5b; color: #1b4d38; font-weight: 700; }
+        .option-btn.wrong { background-color: #f9e2e2; border-color: #c0392b; color: #7a2018; }
+
+        /* نافذة الدعم المنبثقة */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+            z-index: 100;
+        }
+        .modal-box {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 420px;
+            border-radius: 20px;
+            padding: 25px;
+            text-align: center;
+            border: 1.5px solid var(--border-soft);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        .support-card {
+            background: #f4f1ea;
+            border-radius: 12px;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 0.95rem;
+        }
     </style>
 </head>
 <body>
 
     <div class="quiz-container">
-        <!-- واجهة الدخول المزخرفة -->
-        <div id="start-screen">
-            <div class="bismillah">﷽</div>
-            <div class="ornament-divider">❖</div>
-            <h1>مسابقة المعلومات الدينية</h1>
-            <p class="subtitle">اختر حسابك المسجل أو أضف متسابقاً جديداً</p>
+        <div class="top-bar">
+            <span class="bismillah">﷽</span>
+            <button type="button" class="support-trigger" onclick="openSupport()">🤝 الدعم والمساهمة</button>
+        </div>
 
-            <!-- قائمة الحسابات المحفوظة (تعدد الدخول) -->
+        <!-- واجهة الدخول -->
+        <div id="start-screen">
+            <h1>مسابقة المعرفة الدينية</h1>
+            <p class="subtitle">اختر مستوى الصعوبة وسجّل دخولك للبدء</p>
+
+            <!-- اختيار المستوى -->
+            <div class="level-selector">
+                <button type="button" class="level-btn active" onclick="selectLevel('easy', this)">
+                    🟢 سهل
+                    <span>أساسيات عامة</span>
+                </button>
+                <button type="button" class="level-btn" onclick="selectLevel('medium', this)">
+                    🟡 متوسط
+                    <span>السيرة والصحابة</span>
+                </button>
+                <button type="button" class="level-btn" onclick="selectLevel('hard', this)">
+                    🔴 صعب
+                    <span>تعمق وفقه</span>
+                </button>
+            </div>
+
+            <!-- قائمة المتسابقين المسجلين -->
             <div id="saved-players-section" class="saved-players-box" style="display: none;">
-                <div class="saved-title">👤 المتسابقون المسجلون (اضغط للدخول السريع):</div>
+                <div class="saved-title">المتسابقون المسجلون (اضغط للدخول):</div>
                 <div id="players-list" class="players-list"></div>
             </div>
 
-            <!-- إضافة متسابق جديد -->
-            <input type="text" id="player-name" placeholder="✍️ اكتب اسم متسابق جديد هنا...">
+            <!-- إدخال متسابق جديد -->
+            <input type="text" id="player-name" placeholder="اكتب اسم متسابق جديد هنا...">
             <p id="name-error" class="error-msg">⚠️ يرجى كتابة اسم المتسابق أولاً!</p>
-            <button type="button" class="btn" onclick="loginNewPlayer()">دخول وبدء المسابقة 🕌</button>
+            <button type="button" class="btn" onclick="loginNewPlayer()">بدء المسابقة 🕌</button>
         </div>
 
         <!-- واجهة الأسئلة -->
         <div id="quiz-screen" style="display: none;">
             <header>
-                <div class="player-info">👤 <span id="display-name"></span></div>
-                <div class="score-board">⭐ النقاط: <span id="score">0</span></div>
+                <span class="badge">👤 <span id="display-name"></span></span>
+                <span class="badge" id="level-badge">المستوى: سهل</span>
+                <span class="badge">⭐ <span id="score">0</span></span>
             </header>
             <h2 id="question-text"></h2>
             <div id="options-container" class="options"></div>
-            <button type="button" id="next-btn" class="btn" style="display: none;" onclick="nextQuestion()">السؤال التالي ⬅️</button>
-        </div>
-
-        <!-- واجهة النتيجة -->
-        <div id="result-box" style="display: none;">
-            <div class="ornament-divider">❖</div>
-            <h1>بارك الله فيك يا <span id="final-name"></span>!</h1>
-            <p style="font-size: 1.2rem; color: #333;">نتيجتك في هذه الجولة: <strong id="final-score" style="color:#b8860b; font-size: 1.4rem;"></strong></p>
-            <button type="button" class="btn" onclick="playAgainSameUser()">العب مرة أخرى بنفس الاسم 🔄</button>
-            <button type="button" class="btn btn-outline" onclick="switchAccount()">تبديل المتسابق / القائمة الرئيسية 👥</button>
-        </div>
-    </div>
-
-    <script>
-        var questions = [
-            { question: "ما هي أطول سورة في القرآن الكريم؟", options: ["سورة آل عمران", "سورة البقرة", "سورة النساء", "سورة الأعراف"], answer: 1 },
-            { question: "من هو الصحابي الذي لُقّب بـ (سيف الله المسلول)؟", options: ["عمر بن الخطاب", "علي بن أبي طالب", "خالد بن الوليد", "أبو عبيدة بن الجراح"], answer: 2 },
-            { question: "كم عدد أركان الإسلام؟", options: ["أربعة أركان", "خمسة أركان", "ستة أركان", "سبعة أركان"], answer: 1 },
-            { question: "في أي شهر هجري فُرض الصيام؟", options: ["شعبان", "رجب", "رمضان", "محرم"], answer: 2 },
-            { question: "ما اسم الغار الذي كان يتعبد فيه النبي ﷺ قبل البعثة؟", options: ["غار ثور", "غار حراء", "غار الجبل", "غار النور"], answer: 1 }
-        ];
-
-        var currentQuestion = 0;
-        var score = 0;
-        var currentPlayer = "";
-
-        // جلب المتسابقين المحفوظين من ذاكرة المتصفح
-        function getSavedPlayers() {
-            var data = localStorage.getItem("islamic_quiz_players");
-            return data ? JSON.parse(data) : {};
-        }
-
-        function savePlayerScore(name, newScore) {
-            var players = getSavedPlayers();
