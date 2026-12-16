@@ -5,162 +5,38 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>مسابقة الأسئلة الدينية</title>
     <style>
-        * {
-            box-sizing: border-box;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-        body {
-            background-color: #f0f4f3;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            margin: 0;
-            padding: 15px;
-        }
-        .quiz-container {
-            background-color: #ffffff;
-            width: 100%;
-            max-width: 500px;
-            border-radius: 15px;
-            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            padding: 30px 25px;
-            text-align: center;
-            border-top: 6px solid #1b6b50;
-        }
-        .logo-icon {
-            font-size: 3.5rem;
-            margin-bottom: 10px;
-        }
-        #start-screen h1 {
-            color: #1b6b50;
-            font-size: 1.5rem;
-            margin-bottom: 10px;
-        }
-        .subtitle {
-            color: #666;
-            font-size: 0.95rem;
-            margin-bottom: 25px;
-        }
-        .input-group {
-            margin-bottom: 15px;
-        }
-        #player-name {
-            width: 100%;
-            padding: 14px;
-            font-size: 1.1rem;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            text-align: center;
-            outline: none;
-            transition: border-color 0.3s;
-        }
-        #player-name:focus {
-            border-color: #1b6b50;
-        }
-        .error-msg {
-            color: #dc3545;
-            font-size: 0.9rem;
-            margin-top: 8px;
-            margin-bottom: 0;
-        }
-        header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 2px solid #eee;
-            padding-bottom: 15px;
-            margin-bottom: 20px;
-        }
-        .player-info {
-            font-weight: bold;
-            color: #333;
-            font-size: 1rem;
-        }
-        .player-info span {
-            color: #1b6b50;
-        }
-        .score-board {
-            background-color: #e8f5e9;
-            color: #1b6b50;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-weight: bold;
-        }
-        #question-text {
-            font-size: 1.3rem;
-            color: #333;
-            margin-bottom: 20px;
-        }
-        .options {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-        }
-        .option-btn {
-            background-color: #f8f9fa;
-            border: 2px solid #ddd;
-            border-radius: 10px;
-            padding: 12px;
-            font-size: 1.1rem;
-            cursor: pointer;
-            transition: all 0.2s;
-        }
-        .option-btn:hover:not(:disabled) {
-            background-color: #e8f5e9;
-            border-color: #1b6b50;
-        }
-        .option-btn.correct {
-            background-color: #d4edda;
-            border-color: #28a745;
-            color: #155724;
-            font-weight: bold;
-        }
-        .option-btn.wrong {
-            background-color: #f8d7da;
-            border-color: #dc3545;
-            color: #721c24;
-        }
-        .final-text {
-            font-size: 1.2rem;
-            color: #333;
-        }
-        .final-text span {
-            font-weight: bold;
-            color: #1b6b50;
-        }
-        .btn {
-            background-color: #1b6b50;
-            color: white;
-            border: none;
-            padding: 14px 25px;
-            font-size: 1.1rem;
-            font-weight: bold;
-            border-radius: 10px;
-            cursor: pointer;
-            margin-top: 15px;
-            width: 100%;
-            transition: background-color 0.2s;
-        }
-        .btn:hover {
-            background-color: #14523d;
-        }
-        .hidden {
-            display: none !important;
-        }
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; }
+        body { background-color: #f0f4f3; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 15px; }
+        .quiz-container { background-color: #fff; width: 100%; max-width: 500px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0,0,0,0.1); padding: 30px 25px; text-align: center; border-top: 6px solid #1b6b50; }
+        .logo-icon { font-size: 3.5rem; margin-bottom: 10px; }
+        #start-screen h1 { color: #1b6b50; font-size: 1.5rem; margin-bottom: 10px; }
+        .subtitle { color: #666; font-size: 0.95rem; margin-bottom: 25px; }
+        #player-name { width: 100%; padding: 14px; font-size: 1.1rem; border: 2px solid #ddd; border-radius: 10px; text-align: center; outline: none; margin-bottom: 10px; }
+        #player-name:focus { border-color: #1b6b50; }
+        .error-msg { color: #dc3545; font-size: 0.9rem; margin: 5px 0; }
+        header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 15px; margin-bottom: 20px; }
+        .player-info { font-weight: bold; color: #333; }
+        .player-info span { color: #1b6b50; }
+        .score-board { background-color: #e8f5e9; color: #1b6b50; padding: 5px 12px; border-radius: 20px; font-weight: bold; }
+        #question-text { font-size: 1.3rem; color: #333; margin-bottom: 20px; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        .option-btn { background-color: #f8f9fa; border: 2px solid #ddd; border-radius: 10px; padding: 12px; font-size: 1.1rem; cursor: pointer; }
+        .option-btn:hover:not(:disabled) { background-color: #e8f5e9; border-color: #1b6b50; }
+        .option-btn.correct { background-color: #d4edda; border-color: #28a745; color: #155724; font-weight: bold; }
+        .option-btn.wrong { background-color: #f8d7da; border-color: #dc3545; color: #721c24; }
+        .btn { background-color: #1b6b50; color: white; border: none; padding: 14px 25px; font-size: 1.1rem; font-weight: bold; border-radius: 10px; cursor: pointer; margin-top: 15px; width: 100%; }
+        .btn:hover { background-color: #14523d; }
+        .hidden { display: none !important; }
     </style>
 </head>
 <body>
-
     <div class="quiz-container">
         <div id="start-screen">
             <div class="logo-icon">🕌</div>
             <h1>أهلاً بك في مسابقة المعلومات الدينية</h1>
             <p class="subtitle">اختبر معلوماتك في القرآن الكريم والسيرة النبوية والفقه</p>
-            <div class="input-group">
-                <input type="text" id="player-name" placeholder="أدخل اسمك هنا للبدء..." autocomplete="off">
-                <p id="name-error" class="error-msg hidden">⚠️ يرجى كتابة اسمك أولاً!</p>
-            </div>
+            <input type="text" id="player-name" placeholder="أدخل اسمك هنا للبدء..." autocomplete="off">
+            <p id="name-error" class="error-msg hidden">⚠️ يرجى كتابة اسمك أولاً!</p>
             <button id="start-btn" class="btn">ابدأ المسابقة 🚀</button>
         </div>
 
@@ -169,54 +45,29 @@
                 <div class="player-info">المتسابق: <span id="display-name"></span></div>
                 <div class="score-board">النقاط: <span id="score">0</span></div>
             </header>
-            <div id="quiz-box">
-                <h2 id="question-text">يتم تحميل السؤال...</h2>
-                <div id="options-container" class="options"></div>
-                <button id="next-btn" class="btn hidden">السؤال التالي ⬅️</button>
-            </div>
+            <h2 id="question-text"></h2>
+            <div id="options-container" class="options"></div>
+            <button id="next-btn" class="btn hidden">السؤال التالي ⬅️</button>
         </div>
 
         <div id="result-box" class="hidden">
             <div class="logo-icon">🎉</div>
             <h2>أحسنت يا <span id="final-name"></span>!</h2>
-            <p class="final-text">نتيجتك النهائية هي: <span id="final-score"></span></p>
+            <p style="font-size: 1.2rem;">نتيجتك النهائية هي: <strong id="final-score" style="color:#1b6b50;"></strong></p>
             <button id="restart-btn" class="btn">إعادة المحاولة 🔄</button>
         </div>
     </div>
 
     <script>
         const questions = [
-            {
-                question: "ما هي أطول سورة في القرآن الكريم؟",
-                options: ["سورة آل عمران", "سورة البقرة", "سورة النساء", "سورة الأعراف"],
-                answer: 1
-            },
-            {
-                question: "من هو الصحابي الذي لُقّب بـ (سيف الله المسلول)؟",
-                options: ["عمر بن الخطاب", "علي بن أبي طالب", "خالد بن الوليد", "أبو عبيدة بن الجراح"],
-                answer: 2
-            },
-            {
-                question: "كم عدد أركان الإسلام؟",
-                options: ["أربعة أركان", "خمسة أركان", "ستة أركان", "سبعة أركان"],
-                answer: 1
-            },
-            {
-                question: "في أي شهر هجري فُرض الصيام؟",
-                options: ["شعبان", "رجب", "رمضان", "محرم"],
-                answer: 2
-            },
-            {
-                question: "ما اسم الغار الذي كان يتعبد فيه النبي ﷺ قبل البعثة؟",
-                options: ["غار ثور", "غار حراء", "غار الجبل", "غار النور"],
-                answer: 1
-            }
+            { question: "ما هي أطول سورة في القرآن الكريم؟", options: ["سورة آل عمران", "سورة البقرة", "سورة النساء", "سورة الأعراف"], answer: 1 },
+            { question: "من هو الصحابي الذي لُقّب بـ (سيف الله المسلول)؟", options: ["عمر بن الخطاب", "علي بن أبي طالب", "خالد بن الوليد", "أبو عبيدة بن الجراح"], answer: 2 },
+            { question: "كم عدد أركان الإسلام؟", options: ["أربعة أركان", "خمسة أركان", "ستة أركان", "سبعة أركان"], answer: 1 },
+            { question: "في أي شهر هجري فُرض الصيام؟", options: ["شعبان", "رجب", "رمضان", "محرم"], answer: 2 },
+            { question: "ما اسم الغار الذي كان يتعبد فيه النبي ﷺ قبل البعثة؟", options: ["غار ثور", "غار حراء", "غار الجبل", "غار النور"], answer: 1 }
         ];
 
-        let currentQuestion = 0;
-        let score = 0;
-        let playerName = "";
-
+        let currentQuestion = 0, score = 0, playerName = "";
         const startScreen = document.getElementById("start-screen");
         const playerNameInput = document.getElementById("player-name");
         const nameError = document.getElementById("name-error");
@@ -234,10 +85,7 @@
 
         startBtn.onclick = () => {
             const enteredName = playerNameInput.value.trim();
-            if (enteredName === "") {
-                nameError.classList.remove("hidden");
-                return;
-            }
+            if (!enteredName) { nameError.classList.remove("hidden"); return; }
             nameError.classList.add("hidden");
             playerName = enteredName;
             displayName.textContent = playerName;
@@ -246,50 +94,41 @@
             loadQuestion();
         };
 
-        playerNameInput.addEventListener("keypress", (e) => {
-            if (e.key === "Enter") startBtn.click();
-        });
+        playerNameInput.addEventListener("keypress", (e) => { if (e.key === "Enter") startBtn.click(); });
 
         function loadQuestion() {
             nextBtn.classList.add("hidden");
             optionsContainer.innerHTML = "";
             const q = questions[currentQuestion];
             questionText.textContent = `${currentQuestion + 1}. ${q.question}`;
-
-            q.options.forEach((option, index) => {
-                const button = document.createElement("button");
-                button.textContent = option;
-                button.classList.add("option-btn");
-                button.onclick = () => checkAnswer(index, button);
-                optionsContainer.appendChild(button);
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement("button");
+                btn.textContent = opt;
+                btn.className = "option-btn";
+                btn.onclick = () => checkAnswer(idx, btn);
+                optionsContainer.appendChild(btn);
             });
         }
 
-        function checkAnswer(selectedIndex, selectedBtn) {
-            const correctIndex = questions[currentQuestion].answer;
-            const allButtons = optionsContainer.querySelectorAll(".option-btn");
-            allButtons.forEach(btn => btn.disabled = true);
-
-            if (selectedIndex === correctIndex) {
-                selectedBtn.classList.add("correct");
-                score++;
-                scoreDisplay.textContent = score;
-            } else {
-                selectedBtn.classList.add("wrong");
-                allButtons[correctIndex].classList.add("correct");
-            }
+        function checkAnswer(selected, btn) {
+            const correct = questions[currentQuestion].answer;
+            const all = optionsContainer.querySelectorAll(".option-btn");
+            all.forEach(b => b.disabled = true);
+            if (selected === correct) { btn.classList.add("correct"); score++; scoreDisplay.textContent = score; }
+            else { btn.classList.add("wrong"); all[correct].classList.add("correct"); }
             nextBtn.classList.remove("hidden");
         }
 
         nextBtn.onclick = () => {
             currentQuestion++;
-            if (currentQuestion < questions.length) {
-                loadQuestion();
-            } else {
-                showResults();
-            }
+            if (currentQuestion < questions.length) loadQuestion();
+            else { quizScreen.classList.add("hidden"); resultBox.classList.remove("hidden"); finalName.textContent = playerName; finalScore.textContent = `${score} من ${questions.length}`; }
         };
 
-        function showResults() {
-            quizScreen.classList.add("hidden");
-            resultBox.classList.remove("hidden");
+        restartBtn.onclick = () => {
+            currentQuestion = 0; score = 0; scoreDisplay.textContent = 0;
+            resultBox.classList.add("hidden"); startScreen.classList.remove("hidden"); playerNameInput.value = "";
+        };
+    </script>
+</body>
+</html>
